@@ -6,6 +6,7 @@ on:
     paths:
       - index.html
       - supabase-config.js
+      - public-submission.js
       - .github/workflows/deploy-pages.yml
   workflow_dispatch:
 
@@ -32,7 +33,7 @@ jobs:
       - name: Package public website files
         run: |
           mkdir -p _site
-          cp index.html supabase-config.js _site/
+          cp index.html supabase-config.js public-submission.js _site/
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

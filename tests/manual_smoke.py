@@ -1,0 +1,86 @@
+"""Manual palette and unchanged learning-flow checks via isolated Chrome CDP 9334."""
+import argparse
+import base64
+import json
+from pathlib import Path
+import time
+import urllib.request
+import websocket
+
+p=argparse.ArgumentParser()
+p.add_argument('--mode',choices=['baseline','palette','all'],default='all')
+p.add_argument('--output',required=True)
+a=p.parse_args()
+out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
+req=urllib.request.Request('http://127.0.0.1:9334/json/new?http://127.0.0.1:8765/',method='PUT')
+with urllib.request.urlopen(req,timeout=15) as r: tab=json.load(r)
+ws=websocket.create_connection(tab['webSocketDebuggerUrl'],suppress_origin=True,timeout=25)
+seq=0
+
+def cdp(method,params=None):
+    global seq
+    seq+=1; ident=seq
+    ws.send(json.dumps({'id':ident,'method':method,'params':params or {}}))
+    while True:
+        r=json.loads(ws.recv())
+        if r.get('id')==ident:
+            if 'error' in r: raise RuntimeError(r['error'])
+            return r.get('result',{})
+
+def ev(code):
+    r=cdp('Runtime.evaluate',{'expression':code,'returnByValue':True,'awaitPromise':True})
+    if 'exceptionDetails' in r:raise RuntimeError(r['exceptionDetails'])
+    return r.get('result',{}).get('value')
+
+def shot(name):
+    r=cdp('Page.captureScreenshot',{'format':'png','captureBeyondViewport':False})
+    (out/name).write_bytes(base64.b64decode(r['data']))
+
+cdp('Page.enable');cdp('Runtime.enable');cdp('Network.enable')
+cdp('Network.setCacheDisabled',{'cacheDisabled':True})
+cdp('Page.addScriptToEvaluateOnNewDocument',{'source':"window.__manualErrors=[];addEventListener('error',e=>e.message&&__manualErrors.push(e.message));addEventListener('unhandledrejection',e=>__manualErrors.push(String(e.reason)))"})
+cdp('Emulation.setDeviceMetricsOverride',{'width':1440,'height':1000,'deviceScaleFactor':1,'mobile':False})
+cdp('Page.navigate',{'url':'http://127.0.0.1:8765/'})
+for _ in range(70):
+    time.sleep(.15)
+    if ev("document.readyState==='complete' && typeof renderGuide==='function'"):break
+
+ev("go('manual');renderGuide(0);window.scrollTo({top:0,behavior:'instant'})")
+report={}
+if a.mode=='baseline':
+    shot('manual-before.png')
+else:
+    report['palette']=ev("""(()=>{const color=s=>getComputedStyle(document.querySelector(s));return {next:color('#manual-next').backgroundColor,active:color('.manual-step-tab[aria-current=step]').backgroundColor,art:color('#manual-art').backgroundColor,progress:color('#manual-progress-fill').backgroundColor,illustrationStroke:getComputedStyle(document.querySelector('#manual-art path')).stroke}})()""")
+    assert report['palette']['next']=='rgb(139, 99, 46)', 'Manual primary button must use warm amber, not blue: '+str(report)
+    assert report['palette']['active']=='rgb(251, 242, 226)'
+    assert report['palette']['illustrationStroke']=='rgb(139, 99, 46)'
+    report['illustrations']=[]
+    for chapter,count in [('guide',4),('plan',5)]:
+        for i in range(count):
+            ev(f"{'renderGuide' if chapter=='guide' else 'renderPlan'}({i})")
+            colors=ev(f"[...document.querySelectorAll('#{'manual-art' if chapter=='guide' else 'plan-art'} svg *')].flatMap(e=>{{const s=getComputedStyle(e);return [s.fill,s.stroke]}})")
+            assert 'rgb(0, 113, 227)' not in colors and 'rgb(232, 242, 255)' not in colors, (chapter,i,colors)
+            report['illustrations'].append({'chapter':chapter,'step':i+1,'noLegacyBlue':True})
+    ev("go('manual');renderGuide(0)")
+    report['contrast']=ev("""(()=>{const L=c=>{const v=c.match(/[\\d.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return v[0]*.2126+v[1]*.7152+v[2]*.0722};return ['#manual-next','#manual-prev','.manual-step-tab[aria-current=step] .step-num'].map(selector=>{const s=getComputedStyle(document.querySelector(selector));return {selector,ratio:(Math.max(L(s.color),L(s.backgroundColor))+.05)/(Math.min(L(s.color),L(s.backgroundColor))+.05)}})})()""")
+    assert all(x['ratio']>=4.5 for x in report['contrast']),report['contrast']
+    if a.mode=='all':
+        report['flow']=ev("""(()=>{renderGuide(0);const titles=[];for(let i=0;i<4;i++){titles.push(document.getElementById('manual-title').textContent);document.getElementById('manual-next').click()}const quizOpened=!document.getElementById('manual-quiz').classList.contains('hide');const locked=document.getElementById('quiz-next').disabled;document.getElementById('quiz-next').click();const stayed=quizIndex===0;document.querySelectorAll('[data-quiz-option]')[1].click();const incorrect=document.querySelectorAll('.quiz-option.incorrect').length===1;document.getElementById('quiz-next').click();for(let i=1;i<5;i++){document.querySelectorAll('[data-quiz-option]')[quizQuestions[i].answer].click();document.getElementById('quiz-next').click()}const score=quizScore;const complete=!document.getElementById('manual-quiz-complete').classList.contains('hide');document.getElementById('to-planning').click();const plans=[];for(let i=0;i<5;i++){plans.push(document.getElementById('plan-title').textContent);document.getElementById('plan-next').click()}const created=current==='create';go('manual');renderGuide(2);document.getElementById('manual-prev').click();const back=guideIndex===1;document.querySelector('[data-manual-step="3"]').click();const direct=guideIndex===3;document.getElementById('manual-facilitation').classList.remove('hide');document.getElementById('manual-planning').classList.add('hide');renderGuide(0);return {titles,quizOpened,locked,stayed,incorrect,score,complete,plans,created,back,direct,privateWritesDisabled:!submissionsEnabled&&document.getElementById('auth-google').disabled&&document.getElementById('lesson-files').disabled}})()""")
+        assert len(report['flow']['titles'])==4 and len(report['flow']['plans'])==5
+        for key in ['quizOpened','locked','stayed','incorrect','complete','created','back','direct','privateWritesDisabled']:assert report['flow'][key],(key,report)
+        assert report['flow']['score']==4
+        report['viewports']=[]
+        for width,height in [(1440,1000),(1366,768),(768,1024),(390,844),(320,740)]:
+            cdp('Emulation.setDeviceMetricsOverride',{'width':width,'height':height,'deviceScaleFactor':1,'mobile':False})
+            for chapter in ['guide','plan','quiz']:
+                ev("go('manual');document.getElementById('manual-facilitation').classList.toggle('hide',"+('false' if chapter=='guide' else 'true')+");document.getElementById('manual-planning').classList.toggle('hide',"+('false' if chapter=='plan' else 'true')+");document.getElementById('manual-quiz').classList.toggle('hide',"+('false' if chapter=='quiz' else 'true')+");renderGuide(0);renderPlan(0);renderQuiz();window.scrollTo({top:0,behavior:'instant'});document.activeElement?.blur()")
+                time.sleep(.1)
+                metrics=ev("({width:innerWidth,scrollWidth:document.documentElement.scrollWidth})")
+                assert metrics['width']==width and metrics['scrollWidth']<=width,(width,chapter,metrics)
+                report['viewports'].append({'width':width,'chapter':chapter,'noOverflow':True})
+                if chapter=='guide' and width in [1440,390]:shot(f'manual-after-{width}.png')
+        report['errors']=ev('window.__manualErrors||[]')
+        assert not report['errors'],report['errors']
+print(json.dumps(report,ensure_ascii=False,indent=2))
+(out/(a.mode+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+ws.close()

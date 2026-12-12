@@ -1,10 +1,10 @@
 # PLAY-EVERYDAY
 
-PLAY EVERYDAY 照護活動工作台：提供新手帶領手冊、教案搜尋與篩選、教案詳情，以及教案建檔原型。
+PLAY EVERYDAY 照護活動工作台：提供新手帶領手冊、教案搜尋與篩選、教案詳情，以及免帳號文字投稿、送出後立即公開。
 
 ## 本機預覽
 
-直接以瀏覽器開啟 `index.html` 可預覽介面與公開教案。投稿／附件上傳須登入；本機 `file://` 預覽無法完成登入。
+請使用 `python -m http.server 8765 --bind 127.0.0.1`，開啟 `http://127.0.0.1:8765/`；不要用 `file://` 測試投稿。本機會連線真實 Supabase，送出成功也會保存到共用資料庫，不是只存在目前瀏覽器。
 
 ## 原型範圍
 
@@ -18,8 +18,11 @@ PLAY EVERYDAY 照護活動工作台：提供新手帶領手冊、教案搜尋與
 ## 雲端狀態與後續設定
 
 - Supabase 共用教案資料表與私有附件 bucket 已建立；附件 metadata／上傳路徑 RLS 補強已套用並讀回驗證，匿名角色無法讀取附件 metadata。
-- 本次公開版本採**唯讀瀏覽**：`submissionsEnabled` 設為 `false`，投稿、登入與附件選取均停用；Supabase 也已撤銷投稿資料表寫入權限，並移除附件 bucket 的新增／刪除政策。
-- 公開網址：https://951222-1.github.io/PLAY-EVERYDAY/（目前為唯讀瀏覽版）。Pages 由 `.github/workflows/deploy-pages.yml` 自動部署。
-- 重新開放投稿前，需設定 Google OAuth 憑證與公開網址回跳允許清單，並指派有效的初始審核者 Gmail。
+- 新文字投稿走 `community_lessons` 與兩個限縮 SQL RPC，不需要 Google、Gmail、註冊或匿名 Auth 帳號。送出前需確認可公開且不含個資；成功後立即供所有訪客讀取，不經人工審核。
+- `submissionsEnabled:false` 繼續關閉舊的登入／待審／附件寫入；新的 `publicSubmissionsEnabled:true` 另外開啟文字投稿。舊表及私有 bucket 的寫入撤權不變。
+- 公開網址：https://951222-1.github.io/PLAY-EVERYDAY/ 。Pages 由 `.github/workflows/deploy-pages.yml` 自動部署；實際版本請查看該次部署結果。
+- 目前不提供訪客自行修改或刪除公開投稿，管理者可在 Supabase 後台移除內容。免帳號公開仍有垃圾內容與個資外洩風險；請勿輸入姓名、電話、病歷或可辨識個人的照護資料。
 - 目前沒有伺服器端防毒掃描；此公開版本未開放附件上傳。若日後啟用，原始檔仍須保持私有並先在可信任設備掃描，再決定是否開啟。
 - AI 協助按鈕目前提供本機示範草稿，未連接實際 AI 服務。
+
+投稿架構、基本防灌水措施、限制、緊急關閉方法與實測結果詳見 `docs/免登入即時公開投稿.md`。以往唯讀／本機預覽報告為當時快照，不是本次的新投稿政策。

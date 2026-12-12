@@ -3,5 +3,6 @@
 window.PLAY_EVERYDAY_SUPABASE_CONFIG = Object.freeze({
   url: 'https://ifrasgonrurfezkhtbgj.supabase.co',
   publishableKey: 'sb_publishable_UN5IZ3BnVv-ZeFTXZ8xgmg_5HKj_XaE',
-  submissionsEnabled: false
+  submissionsEnabled: false,
+  publicSubmissionsEnabled: true
 });
