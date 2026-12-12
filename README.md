@@ -19,7 +19,7 @@ PLAY EVERYDAY 照護活動工作台：提供新手帶領手冊、教案搜尋與
 
 - Supabase 共用教案資料表與私有附件 bucket 已建立；附件 metadata／上傳路徑 RLS 補強已套用並讀回驗證，匿名角色無法讀取附件 metadata。
 - 本次公開版本採**唯讀瀏覽**：`submissionsEnabled` 設為 `false`，投稿、登入與附件選取均停用；Supabase 也已撤銷投稿資料表寫入權限，並移除附件 bucket 的新增／刪除政策。
-- GitHub Pages 由 `.github/workflows/deploy-pages.yml` 部署；部署成功後以 Pages 設定與實際網址確認公開連結。
+- 公開網址：https://951222-1.github.io/PLAY-EVERYDAY/（目前為唯讀瀏覽版）。Pages 由 `.github/workflows/deploy-pages.yml` 自動部署。
 - 重新開放投稿前，需設定 Google OAuth 憑證與公開網址回跳允許清單，並指派有效的初始審核者 Gmail。
 - 目前沒有伺服器端防毒掃描；此公開版本未開放附件上傳。若日後啟用，原始檔仍須保持私有並先在可信任設備掃描，再決定是否開啟。
 - AI 協助按鈕目前提供本機示範草稿，未連接實際 AI 服務。
