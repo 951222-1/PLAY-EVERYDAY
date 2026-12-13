@@ -22,7 +22,7 @@ PLAY EVERYDAY 照護活動工作台：提供新手帶領手冊、教案搜尋與
 - `submissionsEnabled:false` 繼續關閉舊的登入／待審／附件寫入；新的 `publicSubmissionsEnabled:true` 另外開啟文字投稿。舊表及私有 bucket 的寫入撤權不變。
 - 公開網址：https://951222-1.github.io/PLAY-EVERYDAY/ 。Pages 由 `.github/workflows/deploy-pages.yml` 自動部署；實際版本請查看該次部署結果。
 - 目前不提供訪客自行修改或刪除公開投稿，管理者可在 Supabase 後台移除內容。免帳號公開仍有垃圾內容與個資外洩風險；請勿輸入姓名、電話、病歷或可辨識個人的照護資料。
-- 已完成免登入私有附件：每份最多 3 檔、每檔上限 20 MiB，支援圖片、PDF、Word。`guestAttachmentsEnabled:true` 是本機新版本；雲端已完成真實瀏覽器上傳與跨訪客驗證，正式 Pages 仍待此次發布確認。
+- 已完成免登入私有附件：每份最多 3 檔、每檔上限 20 MiB，支援圖片、PDF、Word。本機與正式 Pages 均已啟用 `guestAttachmentsEnabled:true`；真實上傳、跨訪客讀回及正式站入口／CORS 已驗證，應用程式發布版本為 `801ca12`。
 - 沒有自動防毒／AI 轉檔；原始檔均私有、標示未掃描，公開內容只有文字與附件數量，不提供公開下載或訪客取回。管理者需在 Supabase 後台下載，於可信任設備人工掃毒後再決定是否開啟；本次沒有操作外部防毒工具。
 - AI 協助按鈕目前提供本機示範草稿，未連接實際 AI 服務。
 
