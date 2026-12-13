@@ -1,9 +1,21 @@
-/* Browser-safe helpers. No credentials, auth session, file upload or direct table writes. */
+/* Browser-safe guest helpers. No secret credentials, Auth session or direct table writes. */
 (function(root){
   'use strict';
   const categories=['懷舊活動','體適能/運動','手工藝/藝術','認知訓練','音樂活動','園藝活動','社交/團康'];
   const textFields={title:120,category:40,theme:160,target:1000,goal:2000,materials:2000,preparation:2000,safety_notes:2000,warmup_steps:3000,main_steps:3000,closing_steps:3000,adaptations:2000,source_note:1000,post_activity_notes:2000};
   const timeFields=['duration_minutes','warmup_minutes','main_minutes','closing_minutes'];
+  const fileTypes={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
+  function buildFileManifest(files){
+    if(!Array.isArray(files))throw Error('附件格式不正確。');
+    if(files.length>3)throw Error('每份教案最多附上 3 個檔案。');
+    return files.map(file=>{
+      const extension=file&&typeof file.name==='string'?file.name.split('.').pop().toLowerCase():'';
+      const mime=Object.hasOwn(fileTypes,extension)?fileTypes[extension]:'';
+      if(!mime||(file.type&&file.type!==mime)||typeof file.arrayBuffer!=='function'||typeof file.slice!=='function')throw Error('附件格式不支援，請選擇 JPG、PNG、WebP、PDF 或 Word。');
+      if(!Number.isInteger(file.size)||file.size<1||file.size>20*1024*1024)throw Error('每個附件須為 1 byte 至 20 MiB。');
+      return {name:file.name,mime,size:file.size};
+    });
+  }
   function validatePayload(input){
     if(!input||Array.isArray(input)||typeof input!=='object')throw Error('教案格式不正確。');
     const result={};
@@ -57,21 +69,48 @@
     fallbackToken=token;
     return token;
   }
-  function createPublisher(client,{solve=solveChallenge}={}){
+  // uploadFile is an optional fetch-compatible transport for offline tests.
+  function createPublisher(client,{solve=solveChallenge,endpoint,apiKey,uploadFile=(...args)=>root.fetch(...args)}={}){
     let busy=false;
     const run=query=>query?.abortSignal&&root.AbortSignal?.timeout?query.abortSignal(root.AbortSignal.timeout(20000)):query;
-    return {async publish(input,{clientToken,honeypot='',signal,onProgress=()=>{}}={}){
+    return {async publish(input,{clientToken,honeypot='',signal,onProgress=()=>{},files=[]}={}){
       if(busy)throw Error('正在送出，請稍候。');
       busy=true;
       try{
+        const checkCanceled=()=>{if(signal?.aborted)throw Error('已取消送出；文字與選檔仍保留。')};
+        checkCanceled();
         const lesson=validatePayload(input);
+        const manifest=buildFileManifest(files);
         if(!/^[a-f0-9]{64}$/.test(clientToken||''))throw Error('投稿驗證資料不正確。');
+        if(manifest.length&&(!endpoint||!apiKey))throw Error('私有附件服務尚未設定，請改送純文字或聯絡管理者。');
         onProgress('正在檢查教案欄位…');
-        const prepared=await run(client.rpc('prepare_public_lesson',{p_lesson:lesson,p_client_token:clientToken,p_honeypot:honeypot}));
+        const params={p_lesson:lesson,p_client_token:clientToken,p_honeypot:honeypot};
+        if(manifest.length)params.p_files=manifest;
+        const prepared=await run(client.rpc(manifest.length?'prepare_public_lesson_files':'prepare_public_lesson',params));
         if(prepared.error)throw Error(prepared.error.message||'無法建立投稿驗證，請稍後再試。');
         const challenge=prepared.data;
         onProgress('正在進行基本防灌水檢查，請稍候…');
         const nonce=await solve(challenge,{signal});
+        checkCanceled();
+        if(manifest.length){
+          onProgress('正在預留私有附件空間…');
+          const authorized=await run(client.rpc('authorize_public_lesson_files',{p_challenge_id:challenge.id,p_client_token:clientToken,p_nonce:nonce}));
+          if(authorized.error)throw Error(authorized.error.message||'私有附件額度不足，請改送純文字或聯絡管理者。');
+          for(let slot=0;slot<manifest.length;slot++){
+            checkCanceled();
+            onProgress(`正在私有保存附件 ${slot+1}/${manifest.length}…`,{slot,state:'uploading'});
+            try{
+              const response=await uploadFile(endpoint,{method:'POST',credentials:'omit',redirect:'error',headers:{apikey:apiKey,'Content-Type':manifest[slot].mime,'x-lesson-challenge':challenge.id,'x-lesson-token':clientToken,'x-lesson-proof':nonce,'x-file-slot':String(slot)},body:files[slot],signal});
+              const receipt=await response.json(),expected=manifest[slot];
+              if(!response.ok||receipt?.stored!==true||receipt.slot!==slot||receipt.name!==expected.name||receipt.mime!==expected.mime||receipt.size!==expected.size||receipt.scan_status!=='unscanned')throw Error('附件回執不符。');
+              onProgress(`附件 ${slot+1}/${manifest.length} 已私有保存（未掃描）。`,{slot,state:'stored'});
+            }catch{
+              onProgress(`附件 ${slot+1}/${manifest.length} 未能確認保存；選檔保留。`,{slot,state:'failed'});
+              throw Error('附件未能確認保存，文字與選檔仍保留；可稍後重試、改送純文字或聯絡管理者。');
+            }
+          }
+        }
+        checkCanceled();
         onProgress('正在保存到共用資料庫…');
         let result;
         try{result=await run(client.rpc('publish_public_lesson',{p_challenge_id:challenge.id,p_client_token:clientToken,p_nonce:nonce}))}catch(error){result={error}}
@@ -83,6 +122,6 @@
       }finally{busy=false}
     }};
   }
-  const api={validatePayload,solveChallenge,getClientToken,createPublisher};
+  const api={validatePayload,buildFileManifest,solveChallenge,getClientToken,createPublisher};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PublicLessonSubmission=api;
 })(typeof window!=='undefined'?window:globalThis);

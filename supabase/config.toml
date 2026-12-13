@@ -1,0 +1,3 @@
+# No Auth JWT: the handler verifies manifest-bound proof through service-only SQL.
+[functions.guest-lesson-files]
+verify_jwt = false
