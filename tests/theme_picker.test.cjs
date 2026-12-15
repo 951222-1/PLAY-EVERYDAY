@@ -74,13 +74,16 @@ test('existing themes outside the preset catalog remain editable and are not rep
 
 test('production draft restoration synchronizes preset and legacy custom themes without losing other fields',()=>{
  for(const theme of ['中秋節','以前保存的廟口活動']){
-  const app=harness();let stored=JSON.stringify({fields:{theme,title:'保留原教案名稱'},hadFiles:false});
+  const app=harness();let stored=JSON.stringify({fields:{theme,title:'保留原教案名稱'},hadFiles:false}),gateRefreshes=0;
+  // This unit isolates the theme controller; AI gate integration executes its
+  // actual production implementation in ai_assist.test.cjs.
+  app.ctx.refreshAiAssistUi=()=>gateRefreshes++;
   app.ctx.sessionStorage={getItem:()=>stored,removeItem(){stored=null}};
   app.node('lesson-form').elements={namedItem:name=>app.node(name==='theme'?'f-theme':'f-title')};
   const restore=html.split(/\r?\n/).find(line=>line.startsWith('function restoreFormDraft('));assert.ok(restore);
   app.run(restore);app.run('restoreFormDraft()');
   assert.equal(app.node('f-theme-preset').value,theme==='中秋節'?theme:'__custom__');
-  assert.equal(app.node('f-theme').value,theme);assert.equal(app.node('f-title').value,'保留原教案名稱');assert.equal(stored,null);
+  assert.equal(app.node('f-theme').value,theme);assert.equal(app.node('f-title').value,'保留原教案名稱');assert.equal(stored,null);assert.equal(gateRefreshes,1);
  }
 });
 

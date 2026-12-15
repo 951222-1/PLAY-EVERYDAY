@@ -38,6 +38,10 @@ def shot(name):
 
 cdp('Page.enable');cdp('Runtime.enable');cdp('Network.enable')
 cdp('Network.setCacheDisabled',{'cacheDisabled':True})
+# Local-only smoke: block external HTTPS and use read-only empty cloud fixtures.
+# Nothing in this harness can submit a lesson or touch real Supabase/Storage.
+cdp('Network.setBlockedURLs',{'urls':['https://*']})
+cdp('Page.addScriptToEvaluateOnNewDocument',{'source':"Object.defineProperty(window,'supabase',{get:()=>({createClient:()=>({auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange(){}},from(){const q={select:()=>q,order:()=>q,range:async()=>({data:[]}),then(resolve,reject){return Promise.resolve({data:[]}).then(resolve,reject)}};return q}})}),set(){}})"})
 cdp('Page.addScriptToEvaluateOnNewDocument',{'source':"window.__manualErrors=[];addEventListener('error',e=>e.message&&__manualErrors.push(e.message));addEventListener('unhandledrejection',e=>__manualErrors.push(String(e.reason)))"})
 cdp('Emulation.setDeviceMetricsOverride',{'width':1440,'height':1000,'deviceScaleFactor':1,'mobile':False})
 cdp('Page.navigate',{'url':'http://127.0.0.1:8765/'})
@@ -85,7 +89,7 @@ else:
           return {enabled,returned,preserved,resumed,returnedToTeaching,teachingPreserved,explicitRetakeResets}
         })()""")
         assert all(report['planning_return'].values()),report['planning_return']
-        report['orientation']=ev("""(()=>{renderGuide(1);const guide=document.getElementById('manual-title').textContent+document.getElementById('manual-copy').textContent+document.getElementById('manual-do-list').textContent;renderPlan(3);const plan=document.getElementById('plan-do-list').textContent;go('create');document.getElementById('f-theme').value='節慶活動';document.querySelector('[data-ai-field=warm]').click();const field=document.getElementById('f-warm');return {guide,plan,hint:document.getElementById('warm-orientation-hint').textContent,describedBy:field.getAttribute('aria-describedby'),demo:field.value}})()""")
+        report['orientation']=ev("""(()=>{renderGuide(1);const guide=document.getElementById('manual-title').textContent+document.getElementById('manual-copy').textContent+document.getElementById('manual-do-list').textContent;renderPlan(3);const plan=document.getElementById('plan-do-list').textContent;go('create');document.getElementById('f-title').value='節慶分享活動';document.getElementById('f-category').value='懷舊活動';document.getElementById('f-theme-preset').value='__custom__';document.getElementById('f-theme-preset').dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('f-theme').value='節慶活動';document.getElementById('f-time').value='40';document.getElementById('f-target').value='依意願分享的長者';document.getElementById('f-goal').value='選擇圖片或分享經驗';document.getElementById('f-goal').dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-ai-field=warm]').click();if(document.getElementById('ai-replace-dialog').open)document.getElementById('ai-replace-apply').click();const field=document.getElementById('f-warm');return {guide,plan,hint:document.getElementById('warm-orientation-hint').textContent,describedBy:field.getAttribute('aria-describedby'),demo:field.value}})()""")
         for key in ['guide','plan','hint','demo']:assert '現實導向' in report['orientation'][key],(key,report['orientation'])
         assert report['orientation']['describedBy']=='warm-orientation-hint'
         assert all(x in report['orientation']['demo'] for x in ['日期','星期','場所','不考問','不要求答對','節慶活動'])
