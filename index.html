@@ -14,6 +14,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto
 .manual-stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.manual-step-tab{min-height:62px;border:1px solid #e5e5ea;background:#fff;border-radius:14px;padding:10px 13px;text-align:left;color:var(--ink);display:flex;gap:10px;align-items:center}.manual-step-tab:hover{background:#f8fbff}.manual-step-tab[aria-current=step]{border-color:#0071e3;background:#f0f6ff}.step-num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f0f0f4;color:#55565a;font-size:13px;font-weight:750;flex:none}.manual-step-tab[aria-current=step] .step-num{background:#0071e3;color:#fff}.manual-step-tab strong{font-size:14px;line-height:1.25}
 .manual-lesson-card{background:#fff;border:1px solid #e5e5ea;border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 5px 20px rgba(0,0,0,.045)}.manual-lesson-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:28px;align-items:center}.manual-kicker{font-size:13px;color:#0066cc;font-weight:750}.manual-lesson-card h2{font-size:clamp(23px,2.4vw,30px);line-height:1.2;letter-spacing:-.025em;margin:9px 0}.manual-short-copy{font-size:17px;color:#515157;max-width:520px;margin:0 0 17px}.manual-do-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}.manual-do-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#33343a}.manual-do-list li span{color:#0071e3;font-weight:800}.manual-art{min-height:240px;background:#f5f5f7;border-radius:18px;display:grid;place-items:center;padding:18px}.manual-art svg{width:min(100%,320px);height:auto}.manual-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #ececf0}.manual-controls .btn{min-width:112px}.manual-count{font-size:13px;color:var(--muted)}.practice-card{margin-top:16px;background:#fff;border:1px solid #e5e5ea;border-radius:18px;padding:20px}.practice-card h2{font-size:18px;margin:0 0 5px}.practice-card>p{font-size:14px;color:var(--muted);margin:0 0 13px}.practice-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.practice-choice{border:1px solid #d8d8df;border-radius:13px;background:#fff;text-align:left;padding:13px 15px;color:var(--ink);min-height:58px}.practice-choice:hover{background:#f7faff;border-color:#8db9ed}.practice-choice.correct{background:#edf8f0;border-color:#8bc69b}.practice-choice.try-again{background:#fff5ef;border-color:#e9b69d}.practice-feedback{min-height:24px;margin:10px 0 0;font-size:14px;color:#47524a}.guide-safety{margin-top:14px;border:1px solid #e5e5ea;border-radius:14px;background:#fff;padding:14px 16px}.guide-safety summary{cursor:pointer;font-weight:700;font-size:14px}.guide-safety p{font-size:14px;color:#515157;margin:10px 0 0}
 .field-label-row{display:flex;justify-content:space-between;align-items:center;gap:8px}.ai-note{font-size:13px;color:var(--muted);margin:-6px 0 14px}.ai-assist{border:1px solid #c9def8;background:#f4f8ff;color:#0066cc;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;white-space:nowrap}.ai-assist:hover{background:#e8f2ff}.ai-assist[aria-disabled="true"]{color:var(--muted);background:#f5f5f7;border-style:dashed}
+.library-category-label{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.library-categories{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.library-categories button{min-height:44px;padding:8px 14px;border:1px solid #b9d1ea;border-radius:999px;background:#fff;color:var(--home-blue);font-size:14px;font-weight:700;white-space:nowrap}
+.library-categories button:hover{background:var(--home-blue-soft);border-color:var(--home-blue)}
+.library-categories button[aria-pressed="true"]{background:var(--home-blue);border-color:var(--home-blue);color:#fff}
+.library-categories button:focus-visible{outline-color:var(--home-blue)}
 .auth-dialog{width:min(440px,calc(100% - 28px));border:1px solid #e5e5ea;border-radius:20px;padding:0;box-shadow:0 18px 60px rgba(0,0,0,.2);color:var(--ink)}.auth-dialog::backdrop{background:rgba(20,24,30,.35);backdrop-filter:blur(4px)}.auth-dialog-inner{padding:24px;display:grid;gap:12px}.auth-dialog-inner h2{font-size:21px;margin:0}.auth-dialog-inner p{font-size:14px;color:var(--muted);margin:0}.auth-dialog-inner label{font-size:13px;font-weight:700}.auth-dialog-inner input{min-height:46px;border:1px solid #d8d8df;border-radius:11px;padding:10px 12px}.auth-message{min-height:22px!important}.auth-actions{display:flex;gap:8px;align-items:center}.review-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.review-files{font-size:13px;color:var(--muted)}.review-files a{color:#0066cc}
 .upload-note{font-size:14px;color:var(--muted);margin:0 0 14px}.upload-drop{min-height:150px;border:1.5px dashed #b7c4d4;border-radius:16px;background:#f7f9fc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;color:#344352}.upload-drop:hover,.upload-drop.drag-over{border-color:#0071e3;background:#f0f6ff}.upload-drop.upload-disabled{opacity:.55;cursor:not-allowed}.upload-icon{width:42px;height:42px;border-radius:14px;background:#e8f2ff;color:#0071e3;display:grid;place-items:center;font-size:24px;font-weight:700}.upload-drop span:last-child{font-size:13px;color:var(--muted)}.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.selected-files{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px;margin-top:12px}.selected-file{min-width:0;display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #e5e5ea;border-radius:12px;background:#fff;font-size:13px}.selected-file-thumb{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:8px;object-fit:cover;background:#f5f5f7;font-size:11px;font-weight:700;color:var(--muted)}.selected-file-info{min-width:0;flex:1}.selected-file-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.selected-file-info small{color:var(--muted)}.remove-file{flex:none;border:0;background:transparent;color:#0066cc;font:inherit;font-weight:700;padding:8px;border-radius:8px;cursor:pointer}.remove-file:hover{background:#f1f6ff}.remove-file:disabled{opacity:.45;cursor:wait}
 .quiz-card{background:#fff;border:1px solid #e5e5ea;border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 5px 20px rgba(0,0,0,.045)}.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px}.quiz-scenario{margin:18px 0 4px;color:#515157;font-size:15px}.quiz-card h2{font-size:clamp(21px,2.4vw,27px);line-height:1.25;margin:6px 0 16px}.quiz-options{display:grid;gap:10px}.quiz-option{width:100%;min-height:52px;text-align:left;background:#fff;border:1px solid #d8d8df;border-radius:14px;padding:13px 15px;color:var(--ink)}.quiz-option:hover:not(:disabled){background:#f7faff;border-color:#8db9ed}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{background:#edf8f0;border-color:#8bc69b}.quiz-option.incorrect{background:#fff5ef;border-color:#e9b69d}.quiz-feedback{min-height:24px;margin:12px 0 0;color:#47524a;font-size:14px}.quiz-complete{text-align:left}.quiz-complete-art{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#e8f2ff;color:#0071e3;font-size:27px;font-weight:800;margin-bottom:14px}.quiz-complete p{color:var(--muted);max-width:580px;margin:8px 0 18px}
@@ -216,7 +222,10 @@ body{background:var(--paper)}
 
     <section class="view" id="view-library">
       <div class="eyebrow">教案資料庫</div><h1 class="h1">找一份適合現在的活動</h1><p class="lead">依活動類別篩選，或搜尋教案名稱與主題。</p>
-      <div class="library-tools"><input class="field search" id="search" type="search" placeholder="搜尋教案名稱或主題" aria-label="搜尋教案"><select class="select" id="category" aria-label="活動類別"><option value="">全部類別</option><option>懷舊活動</option><option>體適能/運動</option><option>手工藝/藝術</option><option>認知訓練</option><option>音樂活動</option><option>園藝活動</option><option>社交/團康</option></select></div>
+      <div class="library-tools"><input class="field search" id="search" type="search" placeholder="搜尋教案名稱或主題" aria-label="搜尋教案"></div>
+      <p class="library-category-label" id="library-category-label">活動類別</p>
+      <div class="library-categories" id="library-categories" role="group" aria-labelledby="library-category-label"></div>
+      <select id="category" hidden><option value="">全部類別</option><option>懷舊活動</option><option>體適能/運動</option><option>手工藝/藝術</option><option>認知訓練</option><option>音樂活動</option><option>園藝活動</option><option>社交/團康</option></select>
       <p class="result-count" id="result-count"></p><div class="lesson-list" id="lesson-list"></div>
     </section>
 
@@ -263,7 +272,161 @@ let currentSession=null,isLessonAdmin=false,selectedUploads=[],filePreviewUrls=[
 const seed=[
 {id:'rhythm',title:'節奏踏步操',category:'體適能/運動',theme:'音樂律動',duration:40,target:'依參與者狀況選擇坐姿或站姿；必要時提供較簡單動作。',goal:'跟著音樂節奏嘗試踏步或拍手，並依自己的狀況選擇參與方式。',materials:'節奏明快的音樂；響板或鈴鼓（可選）。',prep:'確認活動空間與座位穩定；預先選好音樂並檢查播放音量。',safety:'觀察參與者疲累與不適反應；提供坐姿選項及休息時間，依場域安全規範帶領。',warmTime:'10 分鐘',warm:'現實定向與問候（3 分鐘）；播放輕快音樂並拍手暖身（4 分鐘）；用簡單節拍練習跟拍（3 分鐘）。',mainTime:'23 分鐘',main:'基本踏步（8 分鐘）；加入手部動作（8 分鐘）；依參與情況調整節奏或回到熟悉動作（7 分鐘）。',closeTime:'7 分鐘',close:'放慢節奏、緩和動作（4 分鐘）；邀請分享今天喜歡的部分並提醒休息（3 分鐘）。',adjust:'可選坐姿踏步或單純拍手；每次只加入一種新動作，依現場反應調整節奏。',source:'使用者提供的節奏活動範例；此頁文字為原型整理，實際帶領前依場域與專業建議確認。',demo:true},
 {id:'memory',title:'我的童年回憶',category:'懷舊活動',theme:'童年生活',duration:40,target:'示範教案；依團體興趣與參與者意願調整。',goal:'透過熟悉的生活主題參與分享與交流。',materials:'可選用生活照片、圖片卡或熟悉物件。',prep:'準備數個可選主題，避免要求一定要回想或回答。',safety:'尊重不分享的選擇；留意話題是否引起不舒服，必要時轉換主題。',warmTime:'8 分鐘',warm:'用熟悉物件或圖片開場，簡短介紹主題。',mainTime:'24 分鐘',main:'自由選擇一張圖片或物件；以開放式問題邀請分享，也可只聆聽或觀察。',closeTime:'8 分鐘',close:'簡短回顧並感謝參與，不糾正記憶內容。',adjust:'可改成指認、選擇或聆聽；不要求完整敘述。',source:'依使用者提供的工作坊方向撰寫之介面示範內容，非已驗證正式教案。',demo:true},
-{id:'music',title:'音樂猜猜樂',category:'音樂活動',theme:'經典老歌',duration:30,target:'示範教案；曲目選擇依參與者偏好。',goal:'聆聽音樂並以說話、拍手或選卡方式參與。',materials:'音樂播放器、預先選好的曲目；圖片或選項卡（可選）。',prep:'檢查音量，準備多種參與方式，不以答對為唯一目標。',safety:'避免音量過大；留意聽覺敏感與疲累狀況。',warmTime:'5 分鐘',warm:'播放熟悉旋律片段，邀請大家聽聽看。',mainTime:'20 分鐘',main:'播放片段，提供自由猜測、選卡、哼唱或拍節奏等方式。',closeTime:'5 分鐘',close:'詢問喜歡哪段音樂，感謝參與並收尾。',adjust:'降低音量或縮短片段；可提供圖片選項，也可只聆聽不作答。',source:'依使用者統整文件中的教案範例名稱撰寫之介面示範內容，非已驗證正式教案。',demo:true}
+{id:'music',title:'音樂猜猜樂',category:'音樂活動',theme:'經典老歌',duration:30,target:'示範教案；曲目選擇依參與者偏好。',goal:'聆聽音樂並以說話、拍手或選卡方式參與。',materials:'音樂播放器、預先選好的曲目；圖片或選項卡（可選）。',prep:'檢查音量，準備多種參與方式，不以答對為唯一目標。',safety:'避免音量過大；留意聽覺敏感與疲累狀況。',warmTime:'5 分鐘',warm:'播放熟悉旋律片段，邀請大家聽聽看。',mainTime:'20 分鐘',main:'播放片段，提供自由猜測、選卡、哼唱或拍節奏等方式。',closeTime:'5 分鐘',close:'詢問喜歡哪段音樂，感謝參與並收尾。',adjust:'降低音量或縮短片段；可提供圖片選項，也可只聆聽不作答。',source:'依使用者統整文件中的教案範例名稱撰寫之介面示範內容，非已驗證正式教案。',demo:true},
+{
+  id:'market-photo-stories',title:'菜市場老故事',category:'懷舊活動',theme:'菜市場與買菜日常',duration:30,
+  target:'對市場、煮飯或日常採買有興趣的長者。沒有逛市場的經驗，也可以看圖、聽別人聊。',
+  goal:'選一張市場圖卡，說一個看見的細節、分享一段回憶，或聆聽他人分享。',
+  materials:'大張市場照片或圖卡（菜攤、磅秤、菜籃等）、空白大字卡、粗筆。',
+  prep:'挑選參與者可能熟悉、看得清楚的圖。把圖卡排在桌面，先留兩張供選擇，其餘視反應再拿出來。',
+  safety:'不考店名、年代或價格，不糾正每個人的記憶。有人想跳過、或話題讓人不舒服，就換圖或休息。',
+  warmTime:'5 分鐘',warm:'打招呼，簡單說明今天的日期、地點和活動（2 分鐘）。展示一張菜攤圖，邀請大家看看畫面裡有什麼（3 分鐘）。',
+  mainTime:'20 分鐘',main:'輪流挑一張想看的圖（5 分鐘）。帶領者問「這張圖讓你想到什麼？」也可請大家指一個細節，留足等待時間（10 分鐘）。把願意分享的詞寫在大字卡上，一起看大家選到什麼（5 分鐘）。',
+  closeTime:'5 分鐘',close:'回看一張大家想再看的圖，讀出自願分享的關鍵字（3 分鐘）。感謝分享與聆聽，收好圖卡（2 分鐘）。',
+  adjust:'只擺兩張大圖，靠近參與者視線。可以指圖、用慣用語回應，或只聽，不要求說完整故事。',
+  review:'記下哪些圖讓人主動多看一會兒或開口；下次沿用受歡迎的圖，略過讓人不舒服的題材。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'seated-move-cards',title:'坐姿動作接龍',category:'體適能/運動',theme:'坐著比手勢',duration:25,
+  target:'依照護安排能穩定坐著、願意試簡單手勢的長者。全程可以只看，也可隨時停下。',
+  goal:'依自己的舒適範圍選擇一個手勢，跟一次示範，或用指圖指定下一個動作。',
+  materials:'穩固座椅、手掌張開與小幅揮手等大圖卡、可看見的休息卡。',
+  prep:'清空座位周邊動線，依個別照護安排確認坐姿與輔具。把休息卡放在大家看得見的地方。',
+  safety:'全程坐姿，不比快，也不要求抬高手、站起或離開座位。出現疼痛、暈眩或其他不適就停下，依場域照護流程處理。',
+  warmTime:'5 分鐘',warm:'問候並說明日期、地點，示範想休息時可以指卡或直接說（2 分鐘）。慢慢張開手掌再放回腿上，大家可以先看（3 分鐘）。',
+  mainTime:'15 分鐘',main:'帶領者慢慢示範一張圖卡，只邀請試一次，做完就休息（5 分鐘）。由願意的人選下一張卡，仍只做一個動作（5 分鐘）。看大家的精神再玩一小輪，也可改成看圖選動作、不再跟做（5 分鐘）。',
+  closeTime:'5 分鐘',close:'手放回舒服的位置，留一段坐姿休息時間（3 分鐘）。請大家選出想下次再玩的動作，不作答也可以（2 分鐘）。',
+  adjust:'減成一張圖卡、一隻手或更小的幅度；不方便動手就用眼神、點頭或說出選擇。',
+  review:'記下參與者選的動作、休息時機和不適反應，交由帶領團隊判斷下次如何調整。',
+  source:'PLAY EVERYDAY 自編示範，非個人運動處方；依個別照護安排與場域規範調整。',demo:true
+},
+{
+  id:'season-paper-collage',title:'四季色紙拼貼',category:'手工藝/藝術',theme:'季節與生活色彩',duration:35,
+  target:'想選顏色、排圖形或觀賞作品的長者。可坐在桌前操作，也可由帶領者依示意協助。',
+  goal:'選一種季節意象和喜歡的顏色，完成一張拼貼，或參與其中一個選擇。',
+  materials:'大張底紙、預先剪好的大張色紙形狀、無毒口紅膠、一張簡單示範作品。',
+  prep:'預剪葉片、雨傘或花朵等大形狀；把深淺色分開，先在每個位置放兩種對比明顯的選擇。',
+  safety:'剪刀和小零件不放在活動桌。膠水由工作人員協助取用；不方便用膠的參與者可只排不貼。',
+  warmTime:'5 分鐘',warm:'問候並說明日期、地點和今天的拼貼主題（2 分鐘）。展示兩種顏色，請大家選一種想用的（3 分鐘）。',
+  mainTime:'25 分鐘',main:'選一張底紙和一個主圖形（5 分鐘）。把大色塊放上去試位置，想移就移，不急著黏（10 分鐘）。請參與者指出要留下的位置，再自行或由工作人員協助貼好（10 分鐘）。',
+  closeTime:'5 分鐘',close:'想分享的人可以指一塊自己喜歡的顏色，其他人一起看（3 分鐘）。將作品交還本人或依本人意願展示，收回材料（2 分鐘）。',
+  adjust:'只用底紙和兩塊大圖形；可以口頭選位置，由帶領者移動。作品不必填滿或照範本。',
+  review:'記下哪種圖形最容易拿取，以及參與者偏好自己排、指位置或只選顏色。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'window-scene-postcard',title:'我的窗景明信片',category:'手工藝/藝術',theme:'熟悉的窗外景色',duration:30,
+  target:'願意看圖、選色、畫幾筆或口述畫面想法的長者，不需會畫畫或寫字。',
+  goal:'用顏色、線條或口述，構成一張自己選擇的窗景卡片。',
+  materials:'大尺寸卡紙、粗桿彩色筆或蠟筆、窗框輪廓紙、樹影、屋頂或天空的示例圖。',
+  prep:'在卡紙上預畫粗線窗框。把需要用的筆放在伸手可及的位置，每次先拿出少量畫具。',
+  safety:'不要求寫姓名、住址或講出私事。筆蓋由帶領者收放；有需要可由工作人員代畫，不抓握或拉動參與者的手。',
+  warmTime:'5 分鐘',warm:'打招呼並說明日期、地點與窗景主題（2 分鐘）。看兩張景色圖，問「你今天想讓窗外看見什麼？」（3 分鐘）。',
+  mainTime:'20 分鐘',main:'選一個想放進窗框的景物（5 分鐘）。用粗筆畫線或上色，方式由參與者決定（10 分鐘）。有意願的人再加一句口述，由工作人員代寫也可以（5 分鐘）。',
+  closeTime:'5 分鐘',close:'邀請大家選擇要不要展示卡片，想分享的人說一個畫面細節（3 分鐘）。把卡片帶回或交給本人想送的人，不代替本人決定（2 分鐘）。',
+  adjust:'使用預畫輪廓，只選一種筆色或畫一個記號；也可讓參與者說景物與位置，再請人代畫。',
+  review:'記下哪種粗細的筆較好握、哪種輪廓較容易看清楚，以及本人偏好的協助方式。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'market-picture-sort',title:'菜市場圖卡分類',category:'認知訓練',theme:'日常物品分類',duration:25,
+  target:'可看圖、聽描述或用指認作選擇的長者。這是同桌活動，並非認知測驗。',
+  goal:'從日常圖卡選一樣物品，嘗試把它和相近的一組放在一起，或說說自己的理由。',
+  materials:'芭樂、香蕉、手套、雨傘等大型圖卡，兩張底板，分別標示「蔬果」「生活用品」。',
+  prep:'在底板貼一個代表圖案並加大字標籤。挑容易看懂、背景單純的圖，一次只呈現少量。',
+  safety:'不計分、不限時，不公開比較或糾錯。看不清楚就描述圖案；感到挫折時換成二選一或暫停。',
+  warmTime:'5 分鐘',warm:'問候並說明日期、地點和今天要做的圖卡遊戲（2 分鐘）。用一張芭樂圖示範如何放到蔬果板上（3 分鐘）。',
+  mainTime:'15 分鐘',main:'先從兩張圖卡選一張，讓參與者示意想放的位置（5 分鐘）。邀請同桌一起放其他卡，接受不同說法，不追問答案（5 分鐘）。選一張新圖共同試一次，還想玩才繼續（5 分鐘）。',
+  closeTime:'5 分鐘',close:'拿出一張最常被選到的圖，一起看看它有哪些特徵（3 分鐘）。感謝大家的選擇，示範收卡並結束（2 分鐘）。',
+  adjust:'改成把同樣的兩張圖放在一起；若不方便移卡，可指底板或請帶領者代放。',
+  review:'記下哪組圖最容易理解、用圖示或口語哪種提示較合適；不把過程當作能力評分。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'before-going-out-cards',title:'出門前的順序卡',category:'認知訓練',theme:'出門準備的生活步驟',duration:25,
+  target:'對日常話題有興趣，能透過看圖、聽描述或指圖參與的長者。',
+  goal:'用圖卡說明或指出自己出門前會先做的一件事。',
+  materials:'看天氣、拿雨傘、開門等大圖卡，印有「先做」「接著」的簡單桌墊。',
+  prep:'每張卡只畫一件事，備一組常見情境。先把卡放在桌上，不拿實際鑰匙、雨傘或外出物品。',
+  safety:'活動在桌上完成，不實際練習出門或走動。不同生活順序都可討論，不要求重複記憶或背誦。',
+  warmTime:'5 分鐘',warm:'說明日期、地點和今天要聊的出門準備（2 分鐘）。展示下雨圖，問願意分享的人「如果下雨，你會想帶什麼？」（3 分鐘）。',
+  mainTime:'15 分鐘',main:'帶領者把兩張圖放在桌墊上並口述自己的做法（5 分鐘）。邀請參與者換一套順序，說明或指給大家看（5 分鐘）。願意的人再加入第三張，或試另一個熟悉情境（5 分鐘）。',
+  closeTime:'5 分鐘',close:'回看大家不同的做法，每人可留一張想帶走的圖卡（3 分鐘）。說明活動已結束並收回桌墊（2 分鐘）。',
+  adjust:'保留兩張卡，只選「我想先做哪一件」。不必閱讀文字，帶領者可以直接說出圖案代表什麼。',
+  review:'觀察兩張卡是否已經足夠、哪種生活情境較熟悉，記錄需要的提示而非答對次數。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'favorite-song-rhythm',title:'老歌節拍同樂',category:'音樂活動',theme:'熟悉旋律與節奏',duration:30,
+  target:'喜歡聽歌、哼唱或願意看節拍提示的長者，不必唱得出歌詞或歌名。',
+  goal:'選擇一段喜歡的旋律，以聆聽、小幅拍手或看節拍圖卡的方式參與。',
+  materials:'播放器、可在場域播放的歌曲片段、大字選歌卡、簡單的拍一下提示卡。',
+  prep:'依參與者偏好選兩到三段熟悉曲目，先試音量，座位安排在看得到帶領者的位置。',
+  safety:'音量從低開始，避免突然加大或多人同時敲擊。有人不喜歡特定歌曲或怕吵，就停播、改曲或改成無聲手勢。',
+  warmTime:'5 分鐘',warm:'打招呼並說明日期、地點與聽歌活動（2 分鐘）。放一小段旋律，先確認大家聽起來是否舒服（3 分鐘）。',
+  mainTime:'20 分鐘',main:'在兩張卡中選想聽的曲目（5 分鐘）。帶領者在幾個明顯節拍舉卡，想跟的人輕輕拍一下，想聽的人就聽（10 分鐘）。請大家選擇再聽一次、換一首，或休息（5 分鐘）。',
+  closeTime:'5 分鐘',close:'播放較短的片段收尾，或安靜回看選歌卡（3 分鐘）。感謝參與，關閉播放器（2 分鐘）。',
+  adjust:'縮成一首歌和一張圖卡。可用看卡、輕點手指或哼旋律參與，不逐一點名演唱。',
+  review:'記下喜歡的曲目、舒適的音量與參與方式；下次避開讓人皺眉、摀耳或想離席的聲音。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'herb-observation-notes',title:'香草觀察日記',category:'園藝活動',theme:'薄荷與九層塔的葉子',duration:25,
+  target:'喜歡看植物、比較圖案或分享種植經驗的長者。可用照片完成整場。',
+  goal:'選一株植物或照片，指出所見的葉形、顏色或大小，留下當天的一項觀察。',
+  materials:'場域確認可使用的小盆栽或大照片、穩固托盤、葉形圖卡、大字觀察單和粗筆。',
+  prep:'先準備外形不同的植物照，在觀察單上放幾個大葉形圖示。確認適合使用實物才預備盆栽，有過敏或氣味敏感疑慮就只用照片。',
+  safety:'只觀察，不試吃、不揉搓葉子或接觸盆土。由工作人員搬放盆栽，桌面及通道保持乾燥。',
+  warmTime:'5 分鐘',warm:'問候並說明日期、地點與今天要看的植物（2 分鐘）。展示兩張葉子圖片，讓大家選想先看的（3 分鐘）。',
+  mainTime:'15 分鐘',main:'帶領者從桌前展示葉子的形狀，不必傳盆栽（5 分鐘）。請參與者指出較圓、較細或其他看見的特徵（5 分鐘）。把本人想留下的觀察寫在單上，也可圈出一個相似的葉形（5 分鐘）。',
+  closeTime:'5 分鐘',close:'回看觀察單，問下次還想看什麼植物（3 分鐘）。收走盆栽與材料，按場域流程清潔桌面與雙手（2 分鐘）。',
+  adjust:'只用一張近照，改問「你看見什麼顏色？」；不便說話可直接指照片中葉子的顏色，或只觀察。',
+  review:'記下在哪個角度比較容易看清楚、對哪種植物有興趣，以及照片是否比較適合。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'potted-plant-care-team',title:'盆栽照顧小隊',category:'園藝活動',theme:'觀察與照顧室內盆栽',duration:30,
+  target:'對照顧盆栽有興趣，能在坐姿下看、指或參與一個小任務的長者。',
+  goal:'與同伴選出今天適合做的照顧任務，並合做一張盆栽照顧卡。',
+  materials:'場域核可的室內盆栽與托盤、小水壺（由工作人員使用）、觀察／澆水大圖卡、照顧紀錄卡。',
+  prep:'由熟悉這盆植物的工作人員先確認是否需要澆水，並把盆栽放在穩固桌面。若不用水或不便用實物，準備照片和空水壺示範。',
+  safety:'植物不入口。不使用剪刀、肥料或藥劑，不讓參與者搬盆及接觸盆土。需要用水由工作人員操作；有水灑出先暫停並擦乾。',
+  warmTime:'5 分鐘',warm:'問候並說明日期、地點與今天要照顧哪盆植物（2 分鐘）。請大家看一個細節，例如新葉或垂下的葉片（3 分鐘）。',
+  mainTime:'20 分鐘',main:'觀察一輪，讓大家挑一個想記錄的變化（5 分鐘）。展示「觀察」與「澆水」兩張卡；由工作人員說明盆栽今天需要什麼，再示範合適的做法（10 分鐘）。把日期和今天做的事寫到照顧卡上（5 分鐘）。',
+  closeTime:'5 分鐘',close:'請大家挑一個下回想再觀察的項目，畫個記號留在紀錄卡（3 分鐘）。收水壺、清理桌面並依場域規範清潔雙手（2 分鐘）。',
+  adjust:'由參與者選圖卡或念出日期，帶領者代做其餘動作；可改在桌前看照片，不接觸植物或水。',
+  review:'記下大家想負責的步驟和哪張卡較易懂；照顧紀錄不寫個人健康資料。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'daily-preferences-bingo',title:'生活喜好賓果',category:'社交/團康',theme:'交換日常興趣',duration:30,
+  target:'願意看圖、與同桌分享喜好或聽別人說話的長者。可一起玩，不必單獨完成。',
+  goal:'用說話、指圖或點頭表達一項喜好，認識同桌的一個共同或不同的興趣。',
+  materials:'大格圖像賓果紙（聽歌、看花、喝茶、看風景等）、粗筆、帶領者圖卡。',
+  prep:'每格放一張清楚的生活圖，不靠文字辨識。可以先用四格試玩；需要時由帶領者幫忙做記號。',
+  safety:'不必透露家庭、健康等私人資訊。沒連線也可以參與，不搶答、不淘汰，不要求每人開口。',
+  warmTime:'5 分鐘',warm:'打招呼並說明日期、地點和大家要交換喜好（2 分鐘）。用一張看花圖示範如何指選或畫記號（3 分鐘）。',
+  mainTime:'20 分鐘',main:'請大家各看一看紙上有哪些項目（5 分鐘）。帶領者一張張翻圖，願意的人選自己喜歡的格子、和旁邊的人交流（10 分鐘）。看看有沒有想再聊的格子，不用等第一個連線（5 分鐘）。',
+  closeTime:'5 分鐘',close:'選一個好幾人喜歡的活動，也保留不同喜好（3 分鐘）。謝謝大家一起玩，說明今天到這裡（2 分鐘）。',
+  adjust:'縮成四格或兩張圖；可由同桌共用一張，或讓帶領者在確認本人選擇後幫忙畫記號。',
+  review:'記下哪個主題讓同桌願意互相回應，以及哪種座位安排或圖卡大小比較好。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+},
+{
+  id:'imaginary-outing-together',title:'一起拼一趟小旅行',category:'社交/團康',theme:'想像一趟在地小旅行',duration:35,
+  target:'願意看圖片、跟同伴一起選擇或聽故事的長者。不必知道地名或地理位置。',
+  goal:'和同伴挑選想像旅行中的一個停靠點，並共同完成一張路線圖。',
+  materials:'大張路線底紙、海邊、公園、街角等大圖卡、粗筆。',
+  prep:'在底紙上先畫出起點和兩個空白停靠點。圖卡選熟悉而不涉及個人住址的地點。',
+  safety:'這是桌上想像活動，不安排實際外出。沒去過的地點也能選，不想說可以跳過；不要求大家同意同一站。',
+  warmTime:'5 分鐘',warm:'問候並說明日期、地點，提醒今天是坐著做一趟想像旅行（2 分鐘）。展示兩張景物圖，請大家選一站想停留（3 分鐘）。',
+  mainTime:'25 分鐘',main:'一起替第一站選一張卡，工作人員依大家指的位置放好（5 分鐘）。分別邀請同桌選第二站，聊聊到那裡想做什麼，例如看海或坐在樹下（10 分鐘）。把其他選擇寫在旁邊當下次備選，一起說完路線故事（10 分鐘）。',
+  closeTime:'5 分鐘',close:'帶領者沿著圖上的線重述路線，讓願意的人補上一句（3 分鐘）。收好路線圖，詢問下次是否想換另一組地點（2 分鐘）。',
+  adjust:'只選一站，透過點頭或指圖表態；一人一張大型圖卡也可，不要求每個人輪流說話。',
+  review:'記下哪些圖片引出成員之間的對話，或是否需要縮短成一站、減少選項。',
+  source:'PLAY EVERYDAY 自編示範，使用前請依參與者與場域調整。',demo:true
+}
 ];
 const saved=()=>{try{const oldCategory={'認知':'認知訓練','音樂':'音樂活動','藝術':'手工藝/藝術','體適能／運動':'體適能/運動'};return JSON.parse(localStorage.getItem('playeveryday-lessons')||'[]').map(x=>({...x,category:oldCategory[x.category]||x.category,theme:x.theme||(['靜態','動態'].includes(x.type)?'':(x.type||'')),localOnly:true}))}catch{return[]}};let lessons=[...seed,...saved()];const names={home:'首頁 / 工作台',manual:'新手帶領手冊',library:'教案資料庫',detail:'教案詳情',create:'新增教案',review:'審核投稿'};let current='home';function openAuthDialog(){if(!submissionsEnabled){toast('Google 登入投稿目前未啟用；請依頁面顯示的投稿方式操作。');return}if(!supabaseClient){toast('雲端服務尚未載入，請重新整理頁面。');return}document.getElementById('auth-message').textContent=location.protocol==='file:'?'登入需從部署後的 HTTPS 網址使用；可先在此完成教案內容，再登入保存。':'';document.getElementById('auth-dialog').showModal()}
 function rowToLesson(r){return{id:r.id,title:r.title,category:r.category,theme:r.theme||'',duration:r.duration_minutes??'',target:r.target||'',goal:r.goal||'',materials:r.materials||'',prep:r.preparation||'',safety:r.safety_notes||'',warmTime:r.warmup_minutes?`${r.warmup_minutes} 分鐘`:'',warm:r.warmup_steps||'',mainTime:r.main_minutes?`${r.main_minutes} 分鐘`:'',main:r.main_steps||'',closeTime:r.closing_minutes?`${r.closing_minutes} 分鐘`:'',close:r.closing_steps||'',adjust:r.adaptations||'',source:r.source_note||'',review:r.post_activity_notes||'',status:r.status,fileCount:Number.isInteger(r.file_count)&&r.file_count>=0&&r.file_count<=3?r.file_count:0,createdBy:r.created_by,demo:false,localOnly:false}}
@@ -282,8 +445,16 @@ function mapPlanRow(r){return{id:r.id,title:r.title,category:r.category,theme:r.
 function statusTag(x){if(x.guest)return '<span class="tag green">公開投稿</span>';if(x.localOnly)return '<span class="tag yellow">本機草稿</span>';if(x.demo)return '<span class="tag">示範</span>';if(x.status==='pending')return '<span class="tag yellow">待審核</span>';if(x.status==='rejected')return '<span class="tag yellow">已退回</span>';return ''}
 function lessonCard(x){const tone=x.category==='懷舊活動'?'sage':x.category==='音樂活動'?'amber':'blue',paths=x.category==='懷舊活動'?'<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 16 5-4 4 3 3-2 4 3"/>':x.category==='音樂活動'?'<path d="M9 18V6l11-2v12M9 10l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/>':'<circle cx="12" cy="5" r="2"/><path d="M5 10h14M12 8v7m0 0-5 5m5-5 5 5"/>';return `<article class="lesson-mini" data-id="${esc(x.id)}"><div class="lesson-cover ${tone}"><span>${esc(x.category)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg></div><div class="lesson-mini-body"><div class="meta"><span class="tag">${esc(x.theme||x.type||'未設定主題')}</span>${statusTag(x)}<span class="lesson-duration">${esc(x.duration||'未設定')} 分鐘</span></div><h3><button type="button" class="lesson-open">${esc(x.title)}<span aria-hidden="true">↗</span></button></h3><p>${esc(x.target||'適用對象依教案內容')}</p></div></article>`}
 function renderHome(){document.getElementById('home-lessons').innerHTML=lessons.slice(0,3).map(lessonCard).join('');document.querySelectorAll('.lesson-mini').forEach(e=>e.onclick=()=>showDetail(e.dataset.id))}
-function renderLibrary(){const q=(document.getElementById('search').value||'').trim().toLowerCase(),c=document.getElementById('category').value;let a=lessons.filter(x=>(!q||(x.title+' '+x.category+' '+(x.theme||x.type||'')+' '+(x.goal||'')).toLowerCase().includes(q))&&(!c||x.category===c));document.getElementById('result-count').textContent=`${a.length} 份教案`+(sharedGuestLessonsTruncated?'（公開投稿僅載入最新 10,000 份；搜尋與篩選僅限已載入教案，可能未包含較早投稿。）':'');document.getElementById('lesson-list').innerHTML=a.length?a.map(x=>`<article class="lesson-row" data-id="${x.id}"><div><div class="meta"><span class="tag green">${esc(x.category)}</span><span class="tag">${esc(x.theme||x.type||'未設定主題')}</span>${statusTag(x)}<span>${esc(x.duration||'未設定')} 分鐘</span></div><h3>${esc(x.title)}</h3><p>${esc(x.goal||'尚未填寫活動目標')}</p></div><button class="btn secondary small">查看教案 →</button></article>`).join(''):'<div class="empty">目前沒有符合條件的教案。試試其他關鍵字或類別。</div>';document.querySelectorAll('.lesson-row').forEach(e=>e.onclick=()=>showDetail(e.dataset.id))}
-document.getElementById('search').addEventListener('input',renderLibrary);document.getElementById('category').addEventListener('change',renderLibrary);
+function renderLibrary(){const q=(document.getElementById('search').value||'').trim().toLowerCase(),c=document.getElementById('category').value;document.querySelectorAll('#library-categories button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.libraryCategory===c)));let a=lessons.filter(x=>(!q||(x.title+' '+x.category+' '+(x.theme||x.type||'')+' '+(x.goal||'')).toLowerCase().includes(q))&&(!c||x.category===c));document.getElementById('result-count').textContent=`${a.length} 份教案`+(sharedGuestLessonsTruncated?'（公開投稿僅載入最新 10,000 份；搜尋與篩選僅限已載入教案，可能未包含較早投稿。）':'');document.getElementById('lesson-list').innerHTML=a.length?a.map(x=>`<article class="lesson-row" data-id="${x.id}"><div><div class="meta"><span class="tag green">${esc(x.category)}</span><span class="tag">${esc(x.theme||x.type||'未設定主題')}</span>${statusTag(x)}<span>${esc(x.duration||'未設定')} 分鐘</span></div><h3>${esc(x.title)}</h3><p>${esc(x.goal||'尚未填寫活動目標')}</p></div><button class="btn secondary small">查看教案 →</button></article>`).join(''):'<div class="empty">目前沒有符合條件的教案。試試其他關鍵字或類別。</div>';document.querySelectorAll('.lesson-row').forEach(e=>e.onclick=()=>showDetail(e.dataset.id))}
+// The hidden select remains the shared filter state for home shortcuts and library clicks.
+const libraryCategorySelect=document.getElementById('category'),libraryCategories=document.getElementById('library-categories');
+for(const option of libraryCategorySelect.options){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=option.textContent;button.dataset.libraryCategory=option.value;
+  button.addEventListener('click',()=>{libraryCategorySelect.value=option.value;renderLibrary()});
+  libraryCategories.append(button);
+}
+document.getElementById('search').addEventListener('input',renderLibrary);libraryCategorySelect.addEventListener('change',renderLibrary);
 // Reuse the library's existing query, category filters and view navigation.
 function searchFromHome(query,category=''){document.getElementById('search').value=String(query||'').trim();document.getElementById('category').value=category;go('library');document.getElementById('search').focus({preventScroll:true})}
 document.getElementById('home-search-form').addEventListener('submit',e=>{e.preventDefault();searchFromHome(document.getElementById('home-search').value)});
